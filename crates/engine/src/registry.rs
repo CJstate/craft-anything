@@ -166,11 +166,13 @@ impl Registry {
 
     /// The MCP `tools/list` entry for one tool.
     pub fn mcp_descriptor(&self, spec: &ToolSpec) -> Value {
+        let mut input_schema = self.input_schema(spec);
+        crate::tool::normalize_boolean_schemas(&mut input_schema);
         json!({
             "name": spec.id,
             "title": spec.title,
             "description": spec.summary,
-            "inputSchema": self.input_schema(spec),
+            "inputSchema": input_schema,
             "annotations": {
                 "title": spec.title,
                 "readOnlyHint": spec.effects.read_only_hint(),
